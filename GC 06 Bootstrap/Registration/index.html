@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dynamic Progress Registration Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #0b734d;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .registration-form {
+      width: 50%;
+      min-height: 75vh;
+      background-color: #0b734d;
+      padding: 20px;
+      border-radius: 6px;
+      margin: 20px auto;
+      color: white;
+    }
+    .progress {
+      height: 8px;
+      width: 50%;
+      margin-bottom: 1rem;
+    }
+    .btn-signin {
+      background-color: #dc3545;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border: none;
+      border-radius: 3px;
+    }
+    .btn-signin:hover {
+      background-color: #b02a37;
+    }
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .form-row > div {
+      flex: 1;
+    }
+    .zip-input {
+      max-width: 60px;
+    }
+    .state-select {
+      max-width: 140px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h5 id="formTitle" class="mb-3" style="font-weight: bold;">Register your self</h5>
+
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="progressBar" class="progress-bar bg-info" style="width: 0%;"></div>
+    </div>
+
+    <form class="registration-form" id="regForm">
+
+      <div class="form-row mb-3">
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" id="email" class="form-control" placeholder="Enter email" />
+        </div>
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Password" />
+        </div>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="address" class="form-label">Address</label>
+        <input type="text" id="address" class="form-control" placeholder="1234 Main St" />
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="address2" class="form-label">Address 2</label>
+        <input type="text" id="address2" class="form-control" placeholder="Apartment, studio, or floor" />
+      </div>
+
+      <div class="form-row mb-3">
+        <div class="form-group">
+          <label for="city" class="form-label">City</label>
+          <input type="text" id="city" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="state" class="form-label">State</label>
+          <select id="state" class="form-select state-select">
+            <option value="">Choose...</option>
+            <option>California</option>
+            <option>Texas</option>
+            <option>Florida</option>
+            <option>New York</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="zip" class="form-label">Zip</label>
+          <input type="text" id="zip" class="form-control zip-input" />
+        </div>
+      </div>
+
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="check" />
+        <label class="form-check-label" for="check">
+          Check me out
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-signin">Sign in</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('regForm');
+    const progressBar = document.getElementById('progressBar');
+    const fields = [
+      'email', 'password', 'address', 'address2', 'city', 'state', 'zip', 'check'
+    ];
+
+    function updateProgress() {
+      let filledCount = 0;
+      fields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (el.type === 'checkbox') {
+            if (el.checked) filledCount++;
+          } else if (el.value.trim() !== '') {
+            filledCount++;
+          }
+        }
+      });
+      // Calculate percentage
+      const percent = Math.round((filledCount / fields.length) * 100);
+      progressBar.style.width = percent + '%';
+      progressBar.setAttribute('aria-valuenow', percent);
+    }
+
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', updateProgress);
+        if (el.type === 'checkbox') {
+          el.addEventListener('change', updateProgress);
+        }
+      }
+    });
+
+    // Initialize progress on page load
+    updateProgress();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

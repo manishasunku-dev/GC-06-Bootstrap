@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JS-18 Employee Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    h2 {
+      margin-top: 20px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Employee Details:</h1>
+  <span id="solution"></span>
+
+  <script>
+    // Function to capitalize the first letter and lowercase the rest
+    function capitalize(word) {
+      if (!word) return "";
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    }
+
+    // Function to process each employee and generate details
+    function generateEmployeeDetails(fullName) {
+      // fullName expected format: first_last
+      const [firstNameRaw, lastNameRaw] = fullName.split('_');
+
+      const firstName = firstNameRaw.toLowerCase();
+      const lastName = lastNameRaw.toLowerCase();
+
+      const email = `${firstName}.${lastName}@abc.com`;
+      const username = `${firstName}${capitalize(lastName)}`;
+      const password = `${lastName}#${capitalize(firstName)}`;
+
+      return {
+        fullName: `${capitalize(firstName)} ${capitalize(lastName)}`,
+        email,
+        username,
+        password
+      };
+    }
+
+    // Sample input string - all employees separated by spaces, each name is first_last
+    const input = "john_doe jane_smith michael_brown"; // Change this to your input
+
+    // Split input by spaces to get individual employee names
+    const employees = input.trim().split(/\s+/);
+
+    let outputHTML = "<h2>Employees Details</h2><ul>";
+
+    employees.forEach(emp => {
+      const details = generateEmployeeDetails(emp);
+      outputHTML += `<li>
+        <strong>Name:</strong> ${details.fullName} | 
+        <strong>Email:</strong> ${details.email} | 
+        <strong>Username:</strong> ${details.username} | 
+        <strong>Password:</strong> ${details.password}
+      </li>`;
+    });
+
+    outputHTML += "</ul>";
+
+    // Display output in the span with id 'solution'
+    document.getElementById("solution").innerHTML = outputHTML;
+  </script>
+</body>
+</html>
